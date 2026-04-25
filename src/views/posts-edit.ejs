@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media — Editar Post</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="/" class="navbar-brand">Social<span>Media</span></a>
+    <ul class="navbar-links">
+      <li><a href="/posts">Publicaciones</a></li>
+      <li><a href="/posts/new" class="nav-cta">Nuevo Post</a></li>
+    </ul>
+  </nav>
+
+  <div class="form-container">
+    <div class="form-card animate-in">
+      <h2 class="form-title">Editar publicación</h2>
+      <p class="form-subtitle">Modifica los datos de tu publicación.</p>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="error-banner">
+          <i class="material-icons" style="font-size:18px">error_outline</i>
+          <%= error %>
+        </div>
+      <% } %>
+
+      <form action="/posts/<%= post._id %>/edit" method="POST">
+        <div class="form-group">
+          <label class="form-label">Autor</label>
+          <input class="form-input" type="text" disabled
+                 value="<%= post.user ? post.user.name + ' ' + post.user.lastName : 'Sin autor' %>"
+                 style="opacity:0.6; cursor:not-allowed;" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="title">Título</label>
+          <input class="form-input" type="text" id="title" name="title" required
+                 value="<%= post.title %>" maxlength="30" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="content">Contenido</label>
+          <textarea class="form-textarea" id="content" name="content" required><%= post.content %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="hashtags">Hashtags</label>
+          <input class="form-input" type="text" id="hashtags" name="hashtags"
+                 value="<%= post.hashtags ? post.hashtags.join(', ') : '' %>" />
+          <p class="form-hint">Separar con comas</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="imageUrl">URL de imagen</label>
+          <input class="form-input" type="text" id="imageUrl" name="imageUrl"
+                 value="<%= post.imageUrl || '' %>" />
+        </div>
+
+        <div class="form-actions">
+          <a href="/posts" class="btn btn-ghost">Cancelar</a>
+          <button type="submit" class="btn btn-primary">
+            <i class="material-icons">save</i> Guardar cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

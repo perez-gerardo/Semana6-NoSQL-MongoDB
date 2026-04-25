@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media — Publicaciones</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="/" class="navbar-brand">Social<span>Media</span></a>
+    <ul class="navbar-links">
+      <li><a href="/posts">Publicaciones</a></li>
+      <li><a href="/posts/new" class="nav-cta">Nuevo Post</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-header">
+      <h1 class="page-title">Publicaciones</h1>
+      <a href="/posts/new" class="btn btn-primary">
+        <i class="material-icons">add</i> Nuevo Post
+      </a>
+    </div>
+    <p class="page-subtitle"><%= posts.length %> publicación<%= posts.length !== 1 ? 'es' : '' %> encontrada<%= posts.length !== 1 ? 's' : '' %></p>
+
+    <% if (posts.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-icon"><i class="material-icons">article</i></div>
+        <h3>Sin publicaciones aún</h3>
+        <p>Crea tu primera publicación y compártela con el mundo.</p>
+        <a href="/posts/new" class="btn btn-primary">
+          <i class="material-icons">add</i> Crear primer post
+        </a>
+      </div>
+    <% } else { %>
+    <div class="posts-grid">
+      <% posts.forEach((post, index) => {
+        const initials = post.user 
+          ? (post.user.name[0] + post.user.lastName[0]).toUpperCase() 
+          : '??';
+        const authorName = post.user ? post.user.name + ' ' + post.user.lastName : 'Desconocido';
+        const defaultImg = 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80';
+        const imgSrc = post.imageUrl || defaultImg;
+        const date = post.createdAt
+          ? new Date(post.createdAt).toLocaleDateString('es-PE', { day:'2-digit', month:'long', year:'numeric' })
+          : '';
+      %>
+      <article class="post-card animate-in" style="animation-delay: <%= index * 0.08 %>s">
+        <img src="<%= imgSrc %>" alt="<%= post.title %>" class="post-card-image"
+             onerror="this.src='<%= defaultImg %>'">
+        <div class="post-card-body">
+          <h2 class="post-card-title"><%= post.title %></h2>
+          <p class="post-card-content"><%= post.content %></p>
+          <% if (post.hashtags && post.hashtags.length > 0) { %>
+          <div class="post-card-tags">
+            <% post.hashtags.forEach(tag => { %>
+              <span class="tag">#<%= tag %></span>
+            <% }) %>
+          </div>
+          <% } %>
+        </div>
+        <div class="post-card-footer">
+          <div class="author-row">
+            <div class="avatar-circle"><%= initials %></div>
+            <div>
+              <div class="author-name"><%= authorName %></div>
+              <div class="author-date"><%= date %></div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="/posts/<%= post._id %>/edit" class="btn btn-edit-outline">
+              <i class="material-icons">edit</i> Editar
+            </a>
+            <form action="/posts/<%= post._id %>/delete" method="POST" style="display:inline"
+                  onsubmit="return confirm('¿Estás seguro de eliminar este post?')">
+              <button type="submit" class="btn btn-danger-outline">
+                <i class="material-icons">delete</i> Eliminar
+              </button>
+            </form>
+          </div>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+
+</body>
+</html>
